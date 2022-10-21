@@ -1,12 +1,12 @@
-# Implementation of parsing PPS (Picture Parameter Set) for EVC codec
+# Short explanation
 
 The following implementation has been removed from ecv_parser.c.
 
-**Short explanation:**  
-The function has been added to extend the EVC parsert read information from the **VUI NAL** unit (video usability information).  
-As the information contained in the **PPS** and in the **VUI** is not needed for us at the moment, we decided to remove the implementation from the parser code.  
+The function has been added to extend the EVC parsert read information from the **VUI NAL** unit.  
+As the information contained in the **PPS** (Picture Parameter Set) and in the **VUI** (Video Usability Information) is not needed for us at the moment, we decided to remove the implementation from the parser code.  
 However, if in the future it turns out that the parser needs something from PPS or we need to implement VUI parsing, the following code can be included in the parser implementation again.  
 
+# Source code
 ```c
 // @note
 // The current implementation of parse_sps function doesn't handle VUI parameters parsing.
