@@ -2,10 +2,10 @@
 
 The following implementation has been removed from ecv_parser.c.
 
-**Short explanation:**
-The function has been added to extend the EVC parsert read information from the **VUI NAL** unit (video usability information).
-As the information contained in the **PPS** and in the **VUI** is not needed for us at the moment, we decided to remove the implementation from the parser code.
-However, if in the future it turns out that the parser needs something from PPS or we need to implement VUI parsing, the following code can be included in the parser implementation again.
+**Short explanation:**  
+The function has been added to extend the EVC parsert read information from the **VUI NAL** unit (video usability information).  
+As the information contained in the **PPS** and in the **VUI** is not needed for us at the moment, we decided to remove the implementation from the parser code.  
+However, if in the future it turns out that the parser needs something from PPS or we need to implement VUI parsing, the following code can be included in the parser implementation again.  
 
 ```c
 // @note
