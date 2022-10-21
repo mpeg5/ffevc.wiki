@@ -1,5 +1,18 @@
-Implementation of parsing PPS (Picture Parameter Set) for EVC codec
+# Implementation of parsing PPS (Picture Parameter Set) for EVC codec
+
+The following implementation has been removed from ecv_parser.c.
+
+**Short explanation:**
+The function has been added to extend the EVC parsert read information from the **VUI NAL** unit (video usability information).
+As the information contained in the **PPS** and in the **VUI** is not needed for us at the moment, we decided to remove the implementation from the parser code.
+However, if in the future it turns out that the parser needs something from PPS or we need to implement VUI parsing, the following code can be included in the parser implementation again.
+
 ```c
+// @note
+// The current implementation of parse_sps function doesn't handle VUI parameters parsing.
+// If it will be needed, parse_sps function could be extended to handle VUI parameters parsing
+// to initialize fields of the AVCodecContex i.e. color_primaries, color_trc,color_range
+//
 // @see ISO_IEC_23094-1 (7.3.2.2 SPS RBSP syntax)
 static EVCParserPPS *parse_pps(const uint8_t *bs, int bs_size, EVCParserContext *ev)
 {
