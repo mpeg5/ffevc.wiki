@@ -1,5 +1,7 @@
+#Source code
 
-`/**
+```c
+/**
  * @brief Reconstruct NAL Unit from incomplete data
  *
  * @param[in]  s parser context
@@ -74,4 +76,4 @@ static int evc_assemble_nalu_prefix(AVCodecParserContext *s, const uint8_t *data
     }
 
     return 0;
-}`
+}```
