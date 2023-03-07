@@ -173,3 +173,73 @@ static int evc_assemble_nalu(AVCodecParserContext *s, const uint8_t *data, int d
     return 0;
 }
 ```
+## Doxygen
+```c
+/**
+ *
+ * Parse NAL unit
+ *
+ * @param s parser context
+ * @param buf buffer with field/frame data
+ * @param buf_size size of the buffer
+ * @param avctx codec context
+ */
+static int parse_nal_unit(AVCodecParserContext *s, const uint8_t *buf,
+                          int buf_size, AVCodecContext *avctx)
+```
+
+```c
+/**
+ * @brief Reconstruct NAL Unit from incomplete data
+ *
+ * @param[in]  s parser context
+ * @param[in]  data pointer to the buffer containg new data for current NALU prefix
+ * @param[in]  data_size amount of bytes to read from the input buffer
+ * @param[out] nalu_prefix assembled NALU length
+ * @param[in ] avctx codec context
+ *
+ * Assemble the NALU prefix storing NALU length if it has been split between 2 subsequent buffers (input chunks) incoming to the parser.
+ * This is the case when the buffer size is not enough for the buffer to store the whole NAL unit prefix.
+ * In this case, we have to get part of the prefix from the previous buffer and assemble it with the rest from the current buffer.
+ * Then we'll be able to read NAL unit size.
+ */
+static int evc_assemble_nalu_prefix(AVCodecParserContext *s, const uint8_t *data, int data_size,
+                                    uint8_t *nalu_prefix, AVCodecContext *avctx)
+
+```
+
+```c
+/**
+ * @brief Reconstruct NALU from incomplete data
+ * Assemble NALU if it is split between multiple buffers
+ *
+ * This is the case when buffer size is not enough for the buffer to store NAL unit.
+ * In this case, we have to get parts of the NALU from the previous buffers stored in pc->buffer and assemble it with the rest from the current buffer.
+ *
+ * @param[in] s parser context
+ * @param[in] data pointer to the buffer containg new data for current NALU
+ * @param[in] data_size amount of bytes to read from the input buffer
+ * @param[out] nalu pointer to the memory block for storing assembled NALU
+ * @param[in] nalu_size assembled NALU length
+ * @param[in ] avctx codec context
+ */
+static int evc_assemble_nalu(AVCodecParserContext *s, const uint8_t *data, int data_size,
+                             uint8_t *nalu, int nalu_size,
+                             AVCodecContext *avctx)
+```
+```c
+/**
+ * Find the end of the current frame in the bitstream.
+ * The end of frame is the end of Access Unit.
+ *
+ * @param s parser context
+ * @param buf buffer with field/frame data
+ * @param buf_size size of the buffer
+ * @param avctx codex context
+ *
+ * @return the position of the first byte of the next frame, or END_NOT_FOUND
+ */
+static int evc_find_frame_end(AVCodecParserContext *s, const uint8_t *buf,
+                              int buf_size, AVCodecContext *avctx)
+
+```
