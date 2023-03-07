@@ -78,7 +78,8 @@ static int evc_assemble_nalu_prefix(AVCodecParserContext *s, const uint8_t *data
     }
 
     return 0;
-}```
+}
+```
 
 ## evc_assemble_nalu
 
