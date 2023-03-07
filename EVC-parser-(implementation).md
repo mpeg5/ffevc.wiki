@@ -1,5 +1,7 @@
 # Source code
 
+## evc_assemble_nalu_prefix
+
 ```c
 /**
  * @brief Reconstruct NAL Unit from incomplete data
@@ -78,8 +80,9 @@ static int evc_assemble_nalu_prefix(AVCodecParserContext *s, const uint8_t *data
     return 0;
 }```
 
+## evc_assemble_nalu
 
-c```
+```c
 /**
  * @brief Reconstruct NALU from incomplete data
  * Assemble NALU if it is split between multiple buffers
